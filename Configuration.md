@@ -11,8 +11,9 @@ How you configure this depends on your container runtime.
 | **DATABASE_PASSWORD** | string | 12345 | The password of the database password |
 | **SEARCH_HOSTS** | hostnames | localhost:9200 | A comma-separated list of Elasticsearch hosts |
 | **ARCAE_DISTRIBUTED** | boolean | true | Enables the distributed environment mode, if a kubernetes environment is detected |
-| **ARCAE_SCHEDULER_DISCOVERY-SERVICE** | string | arcae-pod-discovery | The name of the kubernetes service used for service-discovery |
 | **ARCAE_MANAGEMENT_PORT** | port | 8081 | The port to be used for the internal management interface, only available for distributed deployments |
+| **ARCAE_DISCOVERY_SELECTOR_JOBS** | label selector | app.kubernetes.io/name=arcae | A comma-separated list of label value pairs, used to select pods for job scheduling (managed by the helm chart) |
+| **ARCAE_DISCOVERY_SELECTOR_API** | label selector | app.kubernetes.io/name=arcae | A comma-separated list of label value pairs, used to select pods for internal API to API communication (managed by the helm chart) |
 
 ### Other properties
 There are more configuration properties provided by third party libraries that can be found on their respective documentation pages.
